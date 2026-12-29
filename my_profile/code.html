@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex">
+    <!-- Fixed Left Sidebar (Identical Shell) -->
+    <aside class="w-64 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between shrink-0 sticky top-0 self-start">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-sidebar-hover">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+            <div class="min-w-0">
+              <p class="font-title text-title-sm text-on-sidebar">IRAH SMS Portal</p>
+              <p class="font-label text-label-sm text-sidebar-muted">CSE – Data Science</p>
+            </div>
+          </div>
+          </div>
+
+        <nav aria-label="Student navigation" class="p-3 flex flex-col gap-1">
+          <p class="px-3 pt-1 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">OVERVIEW</p>
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ACADEMICS</p>
+          <a href="../student-attendance/MyAttendance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">My Attendance</span>
+          </a>
+          <a href="../student-marks/MyMarks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">My Marks</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ACCOUNT</p>
+          <a href="../student-profile/MyProfile.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-sidebar-active text-on-sidebar">
+            <i data-lucide="user" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="px-3 py-2 rounded bg-sidebar-hover">
+          <p class="font-label text-label-sm text-sidebar-muted">Attendance Policy</p>
+          <p class="font-title text-title-sm text-on-sidebar tabular-nums">75% Minimum Eligible</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Fixed Top Header (Identical Shell) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <span class="font-title text-card-title text-on-surface">Student Management System</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-teal-surface text-on-teal-surface font-label text-label-sm">Student Panel</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="sm-local-date hidden md:inline font-body text-body-sm text-on-surface-variant tabular-nums"></span>
+          <button type="button" aria-label="Notifications (2 unread)" class="relative p-2 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger-surface text-on-danger-surface font-label text-label-sm tabular-nums">2</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-teal text-on-teal flex items-center justify-center font-label text-label-md">ST</div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Student</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">—</span>
+            </div>
+            <button type="button" aria-label="Profile menu" class="p-1 rounded text-on-surface-variant hover:text-on-surface">
+              <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <button type="button" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-on-surface hover:bg-surface-subtle">
+            <i data-lucide="log-out" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            <span class="font-label text-label-md">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface">My Profile</h1>
+          <p class="font-body text-body-md text-on-surface">
+            You can update your email and mobile number below. For other personal or academic details, please contact faculty.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Personal, Parent, Academic Info -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <section class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="pb-gutter-sm border-b border-border">
+                <h2 class="font-headline text-title-md text-on-surface">Personal Information</h2>
+              </header>
+              <form onsubmit="event.preventDefault(); document.getElementById(&#39;contact-saved-banner&#39;).hidden=false;" class="flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant">Student Name</span>
+                    <p class="font-body text-body-md text-on-surface mt-1">Student</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant">Roll Number</span>
+                    <p class="font-body text-body-md text-on-surface tabular-nums mt-1">—</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant">Date of Birth</span>
+                    <p class="font-body text-body-md text-on-surface tabular-nums mt-1">—</p>
+                  </div>
+                  <div>
+                    <span class="font-label text-label-sm text-on-surface-variant">Blood Group</span>
+                    <p class="font-body text-body-md text-on-surface mt-1">—</p>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="stu-email" class="font-label text-label-sm text-on-surface-variant">Email</label>
+                    <input id="stu-email" type="email" required value="" class="w-full px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="stu-mobile" class="font-label text-label-sm text-on-surface-variant">Mobile Number</label>
+                    <input id="stu-mobile" type="tel" required pattern="[0-9]{10}" maxlength="10" value="" class="w-full px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  </div>
+                </div>
+                <div id="contact-saved-banner" hidden class="p-3 rounded bg-success-surface text-on-success-surface font-body text-body-sm">
+                  Email and mobile number updated successfully.
+                </div>
+                <div class="flex justify-end">
+                  <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">
+                    Save Contact Details
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <section class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="pb-gutter-sm border-b border-border">
+                <h2 class="font-headline text-title-md text-on-surface">Parent Information</h2>
+              </header>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div><span class="font-label text-label-sm text-on-surface-variant">Father Name</span><p class="font-body text-body-md text-on-surface mt-0.5">—</p></div>
+                <div><span class="font-label text-label-sm text-on-surface-variant">Father Mobile Number</span><p class="font-body text-body-md text-on-surface tabular-nums mt-0.5">—</p></div>
+                <div><span class="font-label text-label-sm text-on-surface-variant">Mother Name</span><p class="font-body text-body-md text-on-surface mt-0.5">—</p></div>
+                <div><span class="font-label text-label-sm text-on-surface-variant">Mother Mobile Number</span><p class="font-body text-body-md text-on-surface tabular-nums mt-0.5">—</p></div>
+              </div>
+            </section>
+
+            <section class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="pb-gutter-sm border-b border-border">
+                <h2 class="font-headline text-title-md text-on-surface">Academic Information</h2>
+              </header>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div><span class="font-label text-label-sm text-on-surface-variant">Department</span><p class="font-body text-body-md text-on-surface mt-0.5">CSE – Data Science</p></div>
+                <div><span class="font-label text-label-sm text-on-surface-variant">Academic Year</span><p class="font-body text-body-md text-on-surface mt-0.5">—</p></div>
+                <div><span class="font-label text-label-sm text-on-surface-variant">Current Semester</span><p class="font-body text-body-md text-on-surface mt-0.5">—</p></div>
+                <div><span class="font-label text-label-sm text-on-surface-variant">Class / Section</span><p class="font-body text-body-md text-on-surface mt-0.5">—</p></div>
+                <div><span class="font-label text-label-sm text-on-surface-variant">Regulation</span><p class="font-body text-body-md text-on-surface mt-0.5">R23</p></div>
+                </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Change Password & Application Information -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <section class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <header class="pb-gutter-sm border-b border-border">
+                <h2 class="font-headline text-title-md text-on-surface">Change Password</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Update your personal login password</p>
+              </header>
+              <form onsubmit="event.preventDefault(); document.getElementById(&#39;pwd-saved-banner&#39;).hidden=false;" class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-1">
+                  <label for="cur-pwd" class="font-label text-label-md text-on-surface">Current Password</label>
+                  <div class="relative flex items-center">
+                    <input id="cur-pwd" type="password" required placeholder="Enter current password" class="w-full pr-10 px-3 py-2 rounded border border-border text-body-md">
+                    <button type="button" onclick="toggleField(&#39;cur-pwd&#39;, this)" aria-label="Show current password" class="absolute right-2.5 p-1 text-on-surface-variant hover:text-on-surface"><i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="new-pwd" class="font-label text-label-md text-on-surface">New Password</label>
+                  <div class="relative flex items-center">
+                    <input id="new-pwd" type="password" required placeholder="Enter new password" class="w-full pr-10 px-3 py-2 rounded border border-border text-body-md">
+                    <button type="button" onclick="toggleField(&#39;new-pwd&#39;, this)" aria-label="Show new password" class="absolute right-2.5 p-1 text-on-surface-variant hover:text-on-surface"><i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="conf-pwd" class="font-label text-label-md text-on-surface">Confirm Password</label>
+                  <div class="relative flex items-center">
+                    <input id="conf-pwd" type="password" required placeholder="Confirm new password" class="w-full pr-10 px-3 py-2 rounded border border-border text-body-md">
+                    <button type="button" onclick="toggleField(&#39;conf-pwd&#39;, this)" aria-label="Show confirm password" class="absolute right-2.5 p-1 text-on-surface-variant hover:text-on-surface"><i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+
+                <div id="pwd-saved-banner" hidden class="p-3 rounded bg-success-surface text-on-success-surface font-body text-body-sm">
+                  Password updated successfully.
+                </div>
+
+                <button type="submit" class="px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">
+                  Save Password
+                </button>
+              </form>
+            </section>
+
+            <!-- Application Information -->
+            <section class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-title-md text-on-surface pb-2 border-b border-border">Application Information</h2>
+              <div class="grid grid-cols-2 gap-3 text-body-sm">
+                <div><span class="text-on-surface-variant">Application</span><p class="font-label text-on-surface">IRAH Student Management System</p></div>
+                <div><span class="text-on-surface-variant">Version</span><p class="font-label text-on-surface tabular-nums">v1.0</p></div>
+                <div><span class="text-on-surface-variant">Department</span><p class="font-label text-on-surface">CSE – Data Science</p></div>
+                <div><span class="text-on-surface-variant">Institution</span><p class="font-label text-on-surface">MTIET</p></div>
+              </div>
+              <div class="pt-3 border-t border-border flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="info" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  <h3 class="font-label text-label-md text-on-surface">Important Notices</h3>
+                </div>
+                <ul class="flex flex-col gap-1.5 text-body-sm text-on-surface bg-surface-subtle rounded-lg p-3 border border-border">
+                  <li class="flex items-start gap-2">
+                    <span class="text-primary font-label">•</span>
+                    <span>Maintain at least 75% attendance across subjects to remain eligible for semester examinations.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-primary font-label">•</span>
+                    <span>Monthly attendance and examination marks are updated after official faculty Excel uploads.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-primary font-label">•</span>
+                    <span>Contact your department faculty if any personal, parent, or roll number details need correction.</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+    function toggleField(id, btn) {
+      const el = document.getElementById(id);
+      const isPwd = el.type === 'password';
+      el.type = isPwd ? 'text' : 'password';
+      btn.innerHTML = `<i data-lucide="${isPwd ? 'eye-off' : 'eye'}" class="w-4 h-4" aria-hidden="true"></i>`;
+      lucide.createIcons();
+    }
+  </script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

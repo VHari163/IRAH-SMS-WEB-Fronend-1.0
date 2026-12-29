@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex">
+    <!-- Fixed Left Sidebar -->
+    <aside class="w-64 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between shrink-0 sticky top-0 self-start">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-sidebar-hover">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+            <div class="min-w-0"><p class="font-title text-title-sm text-on-sidebar">IRAH SMS Portal</p><p class="font-label text-label-sm text-sidebar-muted">CSE – Data Science</p></div>
+          </div>
+          </div>
+        <nav aria-label="Faculty navigation" class="p-3 flex flex-col gap-1">
+          <p class="px-3 pt-1 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">OVERVIEW</p>
+          <a href="../faculty-dashboard/FacultyDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">MANAGEMENT</p>
+          <a href="../student-management/StudentManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Students</span>
+          </a>
+          <a href="../academic-years-subjects/AcademicYearsSubjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="../attendance-management/AttendanceManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Attendance</span>
+          </a>
+          <a href="../marks-management/MarksManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Marks</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-sidebar-active text-on-sidebar">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Reports</span>
+          </a>
+          <a href="../academic-years-subjects/AcademicYearsSubjects.html#progression" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="arrow-up-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Academic Progression</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">SYSTEM</p>
+          <a href="../faculty-settings/FacultySettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="px-3 py-2 rounded bg-sidebar-hover"><p class="font-label text-label-sm text-sidebar-muted">Attendance Threshold</p><p class="font-title text-title-sm text-on-sidebar tabular-nums">75% Fixed Minimum</p></div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Fixed Top Header -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <span class="font-title text-card-title text-on-surface">Student Management System</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-surface text-on-primary-surface font-label text-label-sm">Faculty Panel</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden md:inline font-body text-body-sm text-on-surface-variant tabular-nums">December 24, 2026</span>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative p-2 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface"><i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i><span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger-surface text-on-danger-surface font-label text-label-sm tabular-nums">3</span></button>
+          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AD</div>
+            <div class="hidden sm:flex flex-col"><span class="font-label text-label-md text-on-surface">Admin</span><span class="font-label text-label-sm text-on-surface-variant">cseds@gmail.com</span></div>
+          </div>
+          <button type="button" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-on-surface hover:bg-surface-subtle"><i data-lucide="log-out" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i><span class="font-label text-label-md">Logout</span></button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Reports &amp; Analytics</h1>
+            <p class="font-body text-body-md text-on-surface">Filter academic reports across CSE – Data Science and export directly to Excel</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Download Filtered Excel Report</span>
+          </button>
+        </div>
+
+        <!-- 7 Report Categories -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Student Reports</button>
+          <button type="button" class="px-3.5 py-2 rounded-full bg-surface border border-border text-on-surface font-label text-label-md hover:bg-surface-subtle">Attendance Reports</button>
+          <button type="button" class="px-3.5 py-2 rounded-full bg-surface border border-border text-on-surface font-label text-label-md hover:bg-surface-subtle">Semester-wise Reports</button>
+          <button type="button" class="px-3.5 py-2 rounded-full bg-surface border border-border text-on-surface font-label text-label-md hover:bg-surface-subtle">Subject-wise Reports</button>
+          <button type="button" class="px-3.5 py-2 rounded-full bg-surface border border-border text-on-surface font-label text-label-md hover:bg-surface-subtle">At-Risk Students Reports</button>
+          <button type="button" class="px-3.5 py-2 rounded-full bg-surface border border-border text-on-surface font-label text-label-md hover:bg-surface-subtle">Marks Reports</button>
+        </div>
+
+        <!-- Analytics Visualizations -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-md text-on-surface">Year-wise Student Count</h2>
+            <div class="flex flex-col gap-3">
+              <div><div class="flex justify-between text-body-sm mb-1"><span>Second Year</span><span id="rep-cnt-y2" class="font-label tabular-nums">0</span></div><div class="h-2.5 rounded-full bg-surface-subtle"><div id="rep-bar-y2" class="h-full rounded-full bg-primary" style="width: 0%"></div></div></div>
+              <div><div class="flex justify-between text-body-sm mb-1"><span>Third Year</span><span id="rep-cnt-y3" class="font-label tabular-nums">0</span></div><div class="h-2.5 rounded-full bg-surface-subtle"><div id="rep-bar-y3" class="h-full rounded-full bg-teal" style="width: 0%"></div></div></div>
+              <div><div class="flex justify-between text-body-sm mb-1"><span>Final Year</span><span id="rep-cnt-y4" class="font-label tabular-nums">0</span></div><div class="h-2.5 rounded-full bg-surface-subtle"><div id="rep-bar-y4" class="h-full rounded-full bg-primary" style="width: 0%"></div></div></div>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-md text-on-surface">Attendance Distribution (75% Policy)</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748B;">
+                <span>Eligible (≥ 75%)</span>
+                <span>At-Risk (&lt; 75%)</span>
+              </div>
+              <div>
+                <div style="font-size:12px;color:#475569;margin-bottom:4px;">Second Year</div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="rep-att-y2-elig" style="font-size:14px;font-weight:700;color:#16865C;min-width:22px;text-align:right;" class="tabular-nums">0</span>
+                  <div style="flex:1;height:10px;border-radius:9999px;background:#EEF2F6;overflow:hidden;display:flex;">
+                    <div id="rep-att-y2-bar-elig" style="height:100%;width:0%;background:#16865C;"></div>
+                    <div id="rep-att-y2-bar-risk" style="height:100%;width:0%;background:#D94848;"></div>
+                  </div>
+                  <span id="rep-att-y2-risk" style="font-size:14px;font-weight:700;color:#D94848;min-width:22px;" class="tabular-nums">0</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:#475569;margin-bottom:4px;">Third Year</div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="rep-att-y3-elig" style="font-size:14px;font-weight:700;color:#16865C;min-width:22px;text-align:right;" class="tabular-nums">0</span>
+                  <div style="flex:1;height:10px;border-radius:9999px;background:#EEF2F6;overflow:hidden;display:flex;">
+                    <div id="rep-att-y3-bar-elig" style="height:100%;width:0%;background:#16865C;"></div>
+                    <div id="rep-att-y3-bar-risk" style="height:100%;width:0%;background:#D94848;"></div>
+                  </div>
+                  <span id="rep-att-y3-risk" style="font-size:14px;font-weight:700;color:#D94848;min-width:22px;" class="tabular-nums">0</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:#475569;margin-bottom:4px;">Final Year</div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="rep-att-y4-elig" style="font-size:14px;font-weight:700;color:#16865C;min-width:22px;text-align:right;" class="tabular-nums">0</span>
+                  <div style="flex:1;height:10px;border-radius:9999px;background:#EEF2F6;overflow:hidden;display:flex;">
+                    <div id="rep-att-y4-bar-elig" style="height:100%;width:0%;background:#16865C;"></div>
+                    <div id="rep-att-y4-bar-risk" style="height:100%;width:0%;background:#D94848;"></div>
+                  </div>
+                  <span id="rep-att-y4-risk" style="font-size:14px;font-weight:700;color:#D94848;min-width:22px;" class="tabular-nums">0</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-md text-on-surface">Marks Analytics (Published)</h2>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748B;">
+                <span>Passed (≥ 40%)</span>
+                <span>Failed (&lt; 40%)</span>
+              </div>
+              <div>
+                <div style="font-size:12px;color:#475569;margin-bottom:4px;">Second Year</div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="rep-mk-y2-pass" style="font-size:14px;font-weight:700;color:#16865C;min-width:22px;text-align:right;" class="tabular-nums">0</span>
+                  <div style="flex:1;height:10px;border-radius:9999px;background:#EEF2F6;overflow:hidden;display:flex;">
+                    <div id="rep-mk-y2-bar-pass" style="height:100%;width:0%;background:#16865C;"></div>
+                    <div id="rep-mk-y2-bar-fail" style="height:100%;width:0%;background:#D94848;"></div>
+                  </div>
+                  <span id="rep-mk-y2-fail" style="font-size:14px;font-weight:700;color:#D94848;min-width:22px;" class="tabular-nums">0</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:#475569;margin-bottom:4px;">Third Year</div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="rep-mk-y3-pass" style="font-size:14px;font-weight:700;color:#16865C;min-width:22px;text-align:right;" class="tabular-nums">0</span>
+                  <div style="flex:1;height:10px;border-radius:9999px;background:#EEF2F6;overflow:hidden;display:flex;">
+                    <div id="rep-mk-y3-bar-pass" style="height:100%;width:0%;background:#16865C;"></div>
+                    <div id="rep-mk-y3-bar-fail" style="height:100%;width:0%;background:#D94848;"></div>
+                  </div>
+                  <span id="rep-mk-y3-fail" style="font-size:14px;font-weight:700;color:#D94848;min-width:22px;" class="tabular-nums">0</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:#475569;margin-bottom:4px;">Final Year</div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="rep-mk-y4-pass" style="font-size:14px;font-weight:700;color:#16865C;min-width:22px;text-align:right;" class="tabular-nums">0</span>
+                  <div style="flex:1;height:10px;border-radius:9999px;background:#EEF2F6;overflow:hidden;display:flex;">
+                    <div id="rep-mk-y4-bar-pass" style="height:100%;width:0%;background:#16865C;"></div>
+                    <div id="rep-mk-y4-bar-fail" style="height:100%;width:0%;background:#D94848;"></div>
+                  </div>
+                  <span id="rep-mk-y4-fail" style="font-size:14px;font-weight:700;color:#D94848;min-width:22px;" class="tabular-nums">0</span>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding-top:8px;border-top:1px solid #E2E8F0;"><span>Average Score</span><span id="rep-mk-avg" class="font-label tabular-nums">0.0%</span></div>
+            </div>
+          </article>
+        </div>
+              <section class="bg-surface border border-border rounded-lg overflow-hidden shadow-sm">
+          <div class="px-gutter-md py-3 border-b border-border flex flex-wrap items-center justify-between gap-3">
+            <h2 id="rep-table-title" class="font-title text-card-title text-on-surface">Student Reports</h2>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto;">
+              <div id="rep-sub-filters" hidden style="display:none;align-items:center;gap:8px;">
+                <select id="rep-tbl-year" class="px-2.5 py-1.5 rounded border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary">
+                  <option value="All Years" selected>All Years</option>
+                  <option value="Second Year">Second Year</option>
+                  <option value="Third Year">Third Year</option>
+                  <option value="Final Year">Final Year</option>
+                </select>
+                <select id="rep-tbl-sem" class="px-2.5 py-1.5 rounded border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary">
+                  <option value="all" selected>All Semesters</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5">Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                </select>
+                <select id="rep-tbl-exam" class="px-2.5 py-1.5 rounded border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary">
+                  <option value="all" selected>All Exams</option>
+                  <option value="MID1">Mid-Term 1</option>
+                  <option value="MID2">Mid-Term 2</option>
+                  <option value="EXTERNAL">Semester External</option>
+                </select>
+              </div>
+              <div id="rep-att-filters" hidden style="display:none;align-items:center;gap:8px;">
+                <select id="rep-att-status" class="px-2.5 py-1.5 rounded border border-border bg-surface text-body-sm text-on-surface focus:outline-none focus:border-primary">
+                  <option value="all" selected>All</option>
+                  <option value="eligible">Eligible</option>
+                  <option value="not-eligible">Not Eligible</option>
+                </select>
+              </div>
+              <span id="rep-table-count" class="font-label text-label-sm text-on-surface-variant tabular-nums">0 records</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead id="rep-table-head" class="bg-surface-subtle border-b border-border"></thead>
+              <tbody id="rep-table-body" class="divide-y divide-border"><tr><td class="px-4 py-6 text-center text-on-surface-variant">Loading report...</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

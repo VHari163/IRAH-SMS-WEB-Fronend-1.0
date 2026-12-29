@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bulk Student Upload — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex">
+    <!-- Fixed Left Sidebar -->
+    <aside class="w-64 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between shrink-0 sticky top-0 self-start">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-sidebar-hover">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+            <div class="min-w-0">
+              <p class="font-title text-title-sm text-on-sidebar">IRAH SMS Portal</p>
+              <p class="font-label text-label-sm text-sidebar-muted">CSE – Data Science</p>
+            </div>
+          </div>
+          </div>
+
+        <nav aria-label="Faculty navigation" class="p-3 flex flex-col gap-1">
+          <p class="px-3 pt-1 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">OVERVIEW</p>
+          <a href="../faculty-dashboard/FacultyDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">MANAGEMENT</p>
+          <a href="../student-management/StudentManagement.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-sidebar-active text-on-sidebar">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Students</span>
+          </a>
+          <a href="../academic-years-subjects/AcademicYearsSubjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="../attendance-management/AttendanceManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Attendance</span>
+          </a>
+          <a href="../marks-management/MarksManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Marks</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Reports</span>
+          </a>
+          <a href="../academic-years-subjects/AcademicYearsSubjects.html#progression" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="arrow-up-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Academic Progression</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">SYSTEM</p>
+          <a href="../faculty-settings/FacultySettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="px-3 py-2 rounded bg-sidebar-hover">
+          <p class="font-label text-label-sm text-sidebar-muted">Attendance Threshold</p>
+          <p class="font-title text-title-sm text-on-sidebar tabular-nums">75% Fixed Minimum</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Fixed Top Header -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <span class="font-title text-card-title text-on-surface">Student Management System</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-surface text-on-primary-surface font-label text-label-sm">Faculty Panel</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden md:inline font-body text-body-sm text-on-surface-variant tabular-nums">December 24, 2026</span>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative p-2 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger-surface text-on-danger-surface font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AD</div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Admin</span>
+              <span class="font-label text-label-sm text-on-surface-variant">cseds@gmail.com</span>
+            </div>
+          </div>
+          <button type="button" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-on-surface hover:bg-surface-subtle">
+            <i data-lucide="log-out" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            <span class="font-label text-label-md">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Bulk Student Upload</h1>
+            <p class="font-body text-body-md text-on-surface">
+              Import or update student rosters via Excel (.xlsx, .xls) or CSV (.csv) with dynamic column mapping
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="../student-management/StudentManagement.html" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle">
+              <i data-lucide="arrow-left" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+              <span class="font-label text-label-md">Back to Students</span>
+            </a>
+            <button type="button" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded bg-surface border border-border text-on-surface hover:bg-surface-subtle">
+              <i data-lucide="download" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span class="font-label text-label-md">Download Sample Template</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step Progress Bar -->
+        <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="px-3 py-2 rounded bg-primary text-on-primary text-left font-label text-label-sm">1. Year &amp; Semester</div>
+          <div class="px-3 py-2 rounded bg-primary-surface text-on-primary-surface text-left font-label text-label-sm">2. Upload File</div>
+          <div class="px-3 py-2 rounded bg-surface-subtle text-on-surface text-left font-label text-label-sm">3. Confirm Upload</div>
+          <div class="px-3 py-2 rounded bg-surface-subtle text-on-surface text-left font-label text-label-sm">4. Upload Results</div>
+        </div>
+
+        <!-- Step 1 & Step 2 Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Step 1: Select Academic Year & Semester -->
+          <section class="lg:col-span-5 bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-title-md text-on-surface">Step 1: Select Academic Year &amp; Semester</h2>
+            <div id="bulk-year-radios" class="flex flex-col gap-2.5">
+              <label class="p-3 rounded-lg border-2 border-primary bg-primary-surface/40 flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="bulk-year" value="Second Year" checked class="text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Second Year</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Semesters 3 &amp; 4</p>
+                  </div>
+                </div>
+              </label>
+              <label class="p-3 rounded-lg border border-border hover:border-primary flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="bulk-year" value="Third Year" class="text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Third Year</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Semesters 5 &amp; 6</p>
+                  </div>
+                </div>
+              </label>
+              <label class="p-3 rounded-lg border border-border hover:border-primary flex items-center justify-between cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <input type="radio" name="bulk-year" value="Final Year" class="text-primary focus:ring-primary">
+                  <div>
+                    <p class="font-title text-title-sm text-on-surface">Final Year</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">Semesters 7 &amp; 8</p>
+                  </div>
+                </div>
+              </label>
+            </div>
+            <label class="flex flex-col gap-1.5 pt-1">
+              <span class="font-label text-label-md text-on-surface">Target Semester</span>
+              <select id="bulk-semester" class="w-full px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+              </select>
+            </label>
+          </section>
+
+          <!-- Step 2: Upload File -->
+          <section class="lg:col-span-7 bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+            <h2 class="font-headline text-title-md text-on-surface">Step 2: Upload Roster File</h2>
+            <input id="bulk-file-input" type="file" accept=".xlsx,.xls,.csv" hidden>
+            <div id="bulk-drop-zone" class="border-2 border-dashed border-border-strong rounded-lg p-gutter-lg bg-surface-subtle flex flex-col items-center justify-center text-center gap-3 cursor-pointer">
+              <div class="w-12 h-12 rounded-full bg-primary-surface text-on-primary-surface flex items-center justify-center">
+                <i data-lucide="upload-cloud" class="w-6 h-6" aria-hidden="true"></i>
+              </div>
+              <div>
+                <p class="font-title text-title-sm text-on-surface">Drag and drop your Excel or CSV file here</p>
+                <p class="font-body text-body-sm text-on-surface mt-1">Supported formats: .xlsx, .xls, .csv • Auto-detects Roll Number, Name, Email, Mobile, Quota &amp; Residence</p>
+              </div>
+              <button type="button" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">Browse Files</button>
+            </div>
+            <!-- Selected File Status -->
+            <div id="bulk-file-status" class="p-3 rounded border border-border flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                <span id="bulk-file-name" class="font-label text-label-md text-on-surface-variant">No file selected yet</span>
+              </div>
+              <span id="bulk-file-meta" class="font-label text-label-sm text-on-surface-variant tabular-nums">Ready</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Step 3: Upload Summary & Actions -->
+        <section class="bg-surface border border-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Step 3: Upload Summary</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">Records are validated and saved directly to the database on upload.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="../student_management/code.html" class="px-gutter-md py-2 rounded border border-border text-on-surface font-label text-label-lg hover:bg-surface-subtle">Cancel</a>
+              <button type="button" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Confirm Upload</button>
+            </div>
+          </div>
+
+          <div id="bulk-result-card" hidden class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-border">
+            <div class="p-3 rounded bg-success-surface"><span class="font-label text-label-sm text-on-success-surface">Added</span><p id="bulk-res-added" class="font-headline text-title-lg text-on-success-surface tabular-nums">0</p></div>
+            <div class="p-3 rounded bg-primary-surface"><span class="font-label text-label-sm text-on-primary-surface">Updated</span><p id="bulk-res-updated" class="font-headline text-title-lg text-on-primary-surface tabular-nums">0</p></div>
+            <div class="p-3 rounded bg-warning-surface"><span class="font-label text-label-sm text-on-warning-surface">Skipped</span><p id="bulk-res-skipped" class="font-headline text-title-lg text-on-warning-surface tabular-nums">0</p></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

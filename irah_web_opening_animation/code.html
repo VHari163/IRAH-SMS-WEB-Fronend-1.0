@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRAH — Web Opening Animation</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <style>
+    @keyframes logoReveal {
+      0% { opacity: 0; transform: scale(0.72); }
+      65% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.12); opacity: 0.85; }
+    }
+    @keyframes companyReveal {
+      0% { opacity: 0; transform: translateY(14px); letter-spacing: 0.14em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: 0.32em; }
+    }
+    @keyframes appReveal {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .anim-logo { animation: logoReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-ring { animation: ringPulse 2s ease-in-out infinite; }
+    .anim-company { animation: companyReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .anim-app { animation: appReveal 0.25s ease-out 0.16s both; }
+    .anim-loader { animation: appReveal 0.25s ease-out 0.22s both; }
+  </style>
+</head>
+<body class="bg-sidebar text-on-sidebar font-body antialiased h-screen min-h-screen flex items-center justify-center p-8 relative overflow-hidden">
+  <!-- Subtle ambient radial glow -->
+  <div aria-hidden="true" class="absolute inset-0 pointer-events-none flex items-center justify-center">
+    <div class="w-[520px] h-[520px] rounded-full bg-primary/15 blur-3xl"></div>
+  </div>
+
+  <main class="relative z-10 w-full max-w-lg mx-auto flex flex-col items-center justify-center text-center gap-7">
+    <!-- 1. Company Logo -->
+    <div class="relative flex items-center justify-center">
+      <div aria-hidden="true" class="anim-ring absolute w-36 h-36 rounded-full border-2 border-primary/50"></div>
+      <img src="images/image_1.png" alt="IRAH company logo" class="anim-logo w-28 h-28 rounded-full object-cover shadow-2xl ring-4 ring-primary/40 relative z-10">
+    </div>
+
+    <!-- 2. Company Name ("IRAH") + 3. Application Name -->
+    <div class="flex flex-col items-center gap-2.5">
+      <h1 class="anim-company font-headline text-4xl font-bold uppercase text-on-sidebar">IRAH</h1>
+      <p class="anim-app font-title text-title-lg text-on-sidebar">IRAH Student Management System</p>
+      <p class="anim-app font-label text-label-md text-sidebar-muted">MTIET • Department of CSE – Data Science</p>
+      <p class="anim-loader font-label text-label-sm text-sidebar-muted pt-3">Launching Web…</p>
+    </div>
+  </main>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

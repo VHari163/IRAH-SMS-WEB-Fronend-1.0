@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>
+    [hidden] { display: none !important; }
+    @keyframes loginGradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes loginCardIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.06); }
+    }
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.28); }
+      50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+    }
+    body.login-grad-bg {
+      position: relative;
+      background-color: #F4F7FB;
+    }
+    body.login-grad-bg::before,
+    body.login-grad-bg::after {
+      display: none;
+    }
+    body.login-grad-bg > header,
+    body.login-grad-bg > main,
+    body.login-grad-bg > footer {
+      position: relative;
+      z-index: 1;
+    }
+    .login-card-anim {
+      background: #FFFFFF !important;
+      border: 1px solid #E2E8F0 !important;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08) !important;
+      animation: loginCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .login-logo-ring {
+      animation: logoPulse 3s ease-in-out infinite;
+      border: 2px solid #DBEAFE;
+    }
+    .login-btn-grad {
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 55%, #3B82F6 100%) !important;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .login-btn-grad:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.4);
+    }
+    .login-btn-grad:active {
+      transform: scale(0.985);
+    }
+    .login-input-modern {
+      border-radius: 10px !important;
+      border-color: #DCE3EC !important;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .login-input-modern:focus {
+      border-color: #2563EB !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+  </style>
+</head>
+<body class="login-grad-bg text-on-surface font-body antialiased" style="min-height:100vh;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;">
+  <!-- Centered Unified Login Card -->
+  <main style="width:100%;max-width:448px;margin:0 auto;">
+    <div class="login-card-anim rounded-xl overflow-hidden flex flex-col">
+      <div style="background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 60%,#2563EB 100%);padding:22px 24px;display:flex;align-items:center;gap:14px;">
+        <img src="images/image_1.png" alt="IRAH company logo" class="login-logo-ring w-14 h-14 rounded-full object-cover shrink-0">
+        <div class="min-w-0 flex-1 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-wider" style="color:#BFDBFE;">IRAH</span>
+          <h1 class="font-headline text-headline-md" style="color:#FFFFFF;margin:0;">Student Management System</h1>
+          <p class="font-body text-body-sm text-pretty" style="color:rgba(226,232,240,0.92);margin:0;">
+            Enter your roll number and password to sign in.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <form onsubmit="event.preventDefault();" class="flex flex-col gap-gutter-md">
+        <!-- Roll Number / Email -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Roll Number / Email</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+              <i data-lucide="user" class="w-4 h-4"></i>
+            </span>
+            <input type="text" placeholder="e.g. 24HR1A3201 or email" autocomplete="username" class="w-full pl-9 pr-3 py-2.5 rounded border border-border bg-surface text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </label>
+
+        <!-- Password with Visibility Toggle -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="common-password" class="font-label text-label-md text-on-surface">Password</label>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+              <i data-lucide="lock" class="w-4 h-4"></i>
+            </span>
+            <input id="common-password" type="password" autocomplete="current-password" placeholder="Enter your password" class="w-full pl-9 pr-10 py-2.5 rounded border border-border bg-surface text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" id="toggle-common-pw" aria-label="Show password" class="absolute right-2.5 p-1 rounded text-on-surface-variant hover:text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" class="w-4 h-4 rounded border-border text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface">Remember Me</span>
+          </label>
+          <button type="button" id="common-forgot-btn" class="font-label text-label-md text-primary hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            Forgot password?
+          </button>
+        </div>
+
+        <div id="common-forgot-guidance" hidden class="p-3 rounded bg-primary-surface text-on-primary-surface flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"></i>
+          <p class="font-body text-body-sm">
+            Contact your CSE – Data Science faculty coordinator or system administrator to reset your account password.
+          </p>
+        </div>
+
+        <!-- Primary Sign In -->
+        <a href="../faculty-dashboard/FacultyDashboard.html" class="login-btn-grad w-full py-2.5 px-4 rounded-lg text-on-primary font-label text-label-lg flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span>Sign In</span>
+          <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+        </a>
+      </form>
+
+      <div class="pt-3 border-t border-border flex items-start gap-2">
+        <i data-lucide="lock" class="w-4 h-4 text-on-teal-surface shrink-0 mt-0.5" aria-hidden="true"></i>
+        <p class="font-body text-body-sm text-on-surface-variant">
+          Accounts are institution-managed for MTIET CSE – Data Science. Public registration is disabled.
+        </p>
+      </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="max-w-6xl w-full mx-auto text-center">
+    <p class="font-label text-label-sm text-on-surface-variant">
+      © IRAH • IRAH Developments for Department of Data Science
+    </p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    const pwInput = document.getElementById('common-password');
+    const toggleBtn = document.getElementById('toggle-common-pw');
+    toggleBtn?.addEventListener('click', () => {
+      const isPw = pwInput.type === 'password';
+      pwInput.type = isPw ? 'text' : 'password';
+      toggleBtn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+      toggleBtn.innerHTML = `<i data-lucide="${isPw ? 'eye-off' : 'eye'}" class="w-4 h-4" aria-hidden="true"></i>`;
+      lucide.createIcons();
+    });
+
+    const forgotBtn = document.getElementById('common-forgot-btn');
+    const forgotBox = document.getElementById('common-forgot-guidance');
+    forgotBtn?.addEventListener('click', () => {
+      forgotBox.hidden = !forgotBox.hidden;
+    });
+  </script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

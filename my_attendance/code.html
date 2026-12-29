@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Attendance — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex">
+    <!-- Fixed Left Sidebar (Identical Shell) -->
+    <aside class="w-64 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between shrink-0 sticky top-0 self-start">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-sidebar-hover">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+            <div class="min-w-0">
+              <p class="font-title text-title-sm text-on-sidebar">IRAH SMS Portal</p>
+              <p class="font-label text-label-sm text-sidebar-muted">CSE – Data Science</p>
+            </div>
+          </div>
+          </div>
+
+        <nav aria-label="Student navigation" class="p-3 flex flex-col gap-1">
+          <p class="px-3 pt-1 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">OVERVIEW</p>
+          <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ACADEMICS</p>
+          <a href="../student-attendance/MyAttendance.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-sidebar-active text-on-sidebar">
+            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">My Attendance</span>
+          </a>
+          <a href="../student-marks/MyMarks.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">My Marks</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">ACCOUNT</p>
+          <a href="../student-profile/MyProfile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="user" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">My Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="px-3 py-2 rounded bg-sidebar-hover">
+          <p class="font-label text-label-sm text-sidebar-muted">Attendance Policy</p>
+          <p class="font-title text-title-sm text-on-sidebar tabular-nums">75% Minimum Eligible</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Fixed Top Header (Identical Shell) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <span class="font-title text-card-title text-on-surface">Student Management System</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-teal-surface text-on-teal-surface font-label text-label-sm">Student Panel</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="sm-local-date hidden md:inline font-body text-body-sm text-on-surface-variant tabular-nums"></span>
+          <button type="button" aria-label="Notifications (2 unread)" class="relative p-2 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger-surface text-on-danger-surface font-label text-label-sm tabular-nums">2</span>
+          </button>
+
+          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-teal text-on-teal flex items-center justify-center font-label text-label-md">ST</div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Student</span>
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums">—</span>
+            </div>
+            <button type="button" aria-label="Profile menu" class="p-1 rounded text-on-surface-variant hover:text-on-surface">
+              <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <button type="button" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-on-surface hover:bg-surface-subtle">
+            <i data-lucide="log-out" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            <span class="font-label text-label-md">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">My Attendance</h1>
+            <p class="font-body text-body-md text-on-surface">
+              Read-only attendance records • Minimum 75% required for examination eligibility
+            </p>
+          </div>
+        </div>
+
+        <!-- Summary KPI Row -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Classes Absent</span>
+            <span id="stu-kpi-absent" class="font-headline text-headline-md text-on-surface tabular-nums">0</span>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Classes Attended</span>
+            <span id="stu-kpi-attended" class="font-headline text-headline-md text-on-surface tabular-nums">0</span>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Total Classes Conducted</span>
+            <span id="stu-kpi-conducted" class="font-headline text-headline-md text-on-surface tabular-nums">0</span>
+          </div>
+          <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Overall Percentage</span>
+            <span id="stu-kpi-pct" class="font-headline text-headline-md text-on-success-surface tabular-nums">0.0%</span>
+          </div>
+        </section>
+
+        <!-- Fixed Student Context & Monthly Filter -->
+        <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Academic Year (Fixed)</span>
+            <div class="px-3 py-2 rounded border border-border bg-surface-subtle text-body-md text-on-surface font-medium">
+              Second Year
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Semester (Fixed)</span>
+            <div class="px-3 py-2 rounded border border-border bg-surface-subtle text-body-md text-on-surface font-medium">
+              Semester 3 (II-I)
+            </div>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Month</span>
+            <select id="stu-month" class="px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September" selected>September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Single Student Attendance Sheet (II-I JULY.xlsx Format) -->
+        <div class="bg-surface border border-border rounded-lg overflow-hidden shadow-sm">
+          <div class="px-gutter-md py-4 border-b border-border flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-title text-card-title text-on-surface">Subject-wise Monthly Attendance</h2>
+              <p id="stu-sheet-meta" class="font-body text-body-sm text-on-surface-variant">Admission No: — • Student • B.Tech II Year I Sem • Regulation R23 • July</p>
+            </div>
+            <span id="stu-eligibility-badge" class="px-3 py-1 rounded-full bg-success-surface text-on-success-surface font-label text-label-sm">Eligible (≥ 75%)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">S.No</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Subject</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Total Classes</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Attended</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Absent</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">%</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface">Status</th>
+                </tr>
+              </thead>
+              <tbody><tr><td colspan="7" class="px-4 py-6 text-center text-on-surface-variant">Loading records...</td></tr></tbody>
+              <tfoot id="stu-att-tfoot" class="bg-surface-subtle border-t border-border font-label text-label-md tabular-nums"></tfoot>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>document.addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

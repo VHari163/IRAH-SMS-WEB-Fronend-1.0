@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marks Management — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex">
+    <!-- Fixed Left Sidebar -->
+    <aside class="w-64 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between shrink-0 sticky top-0 self-start">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-sidebar-hover">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+            <div class="min-w-0"><p class="font-title text-title-sm text-on-sidebar">IRAH SMS Portal</p><p class="font-label text-label-sm text-sidebar-muted">CSE – Data Science</p></div>
+          </div>
+          </div>
+        <nav aria-label="Faculty navigation" class="p-3 flex flex-col gap-1">
+          <p class="px-3 pt-1 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">OVERVIEW</p>
+          <a href="../faculty-dashboard/FacultyDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">MANAGEMENT</p>
+          <a href="../student-management/StudentManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Students</span>
+          </a>
+          <a href="../academic-years-subjects/AcademicYearsSubjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="../attendance-management/AttendanceManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Attendance</span>
+          </a>
+          <a href="../marks-management/MarksManagement.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-sidebar-active text-on-sidebar">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Marks</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Reports</span>
+          </a>
+          <a href="../academic-years-subjects/AcademicYearsSubjects.html#progression" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="arrow-up-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Academic Progression</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">SYSTEM</p>
+          <a href="../faculty-settings/FacultySettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="px-3 py-2 rounded bg-sidebar-hover"><p class="font-label text-label-sm text-sidebar-muted">Attendance Threshold</p><p class="font-title text-title-sm text-on-sidebar tabular-nums">75% Fixed Minimum</p></div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Fixed Top Header -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <span class="font-title text-card-title text-on-surface">Student Management System</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-surface text-on-primary-surface font-label text-label-sm">Faculty Panel</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden md:inline font-body text-body-sm text-on-surface-variant tabular-nums">December 24, 2026</span>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative p-2 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface"><i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i><span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger-surface text-on-danger-surface font-label text-label-sm tabular-nums">3</span></button>
+          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AD</div>
+            <div class="hidden sm:flex flex-col"><span class="font-label text-label-md text-on-surface">Admin</span><span class="font-label text-label-sm text-on-surface-variant">cseds@gmail.com</span></div>
+          </div>
+          <button type="button" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-on-surface hover:bg-surface-subtle"><i data-lucide="log-out" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i><span class="font-label text-label-md">Logout</span></button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Marks Management</h1>
+            <p class="font-body text-body-md text-on-surface">Upload Excel/CSV examination marks and publish verified student records</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-export-marks" type="button" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded border border-border bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle"><i data-lucide="file-spreadsheet" class="w-4 h-4 text-success" aria-hidden="true"></i><span>Export Excel</span></button>
+            <button id="btn-open-upload-marks" type="button" class="inline-flex items-center gap-2 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover"><i data-lucide="upload-cloud" class="w-4 h-4" aria-hidden="true"></i><span>Upload Marks</span></button>
+          </div>
+        </div>
+
+        <!-- Feedback Toast Banner -->
+        <div id="marks-toast" class="hidden bg-success-surface border border-border rounded-lg px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-on-success-surface shrink-0" aria-hidden="true"></i>
+            <span id="marks-toast-msg" class="font-label text-label-md text-on-success-surface"></span>
+          </div>
+          <button type="button" onclick="document.getElementById(&#39;marks-toast&#39;).classList.add(&#39;hidden&#39;)" class="text-on-success-surface font-label text-label-sm hover:underline">Dismiss</button>
+        </div>
+
+        <!-- Filters (No single Subject filter; dynamic Year -> Sem -> Exam -> Sort) -->
+        <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Academic Year</span>
+            <select id="marks-year" class="px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all" selected>All Years</option>
+              <option value="2">Second Year</option>
+              <option value="3">Third Year</option>
+              <option value="4">Final Year</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Semester</span>
+            <select id="faculty-marks-sem" class="px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="all" selected>All Semesters</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Examination Type</span>
+            <select id="marks-exam" class="px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="Mid-Term 1" selected>Mid-Term 1</option>
+              <option value="Mid-Term 2">Mid-Term 2</option>
+              <option value="Semester External">Semester External</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Sort Students</span>
+            <select id="marks-sort" class="px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="roll-asc" selected>Admission No. (Asc)</option>
+              <option value="roll-desc">Admission No. (Desc)</option>
+              <option value="name-asc">Name (A–Z)</option>
+              <option value="pct-desc">Score % (High–Low)</option>
+              <option value="pct-asc">Score % (Low–High)</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Uploaded Marks View -->
+        <div id="faculty-marks-data" class="flex flex-col gap-gutter-lg">
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm"><span class="font-label text-label-sm text-on-surface-variant">Students with Marks</span><p id="mk-kpi-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-1">0</p></div>
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm"><span class="font-label text-label-sm text-on-surface-variant">Average Score</span><p id="mk-kpi-avg" class="font-headline text-headline-md text-on-surface tabular-nums mt-1">0.0%</p></div>
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm"><span class="font-label text-label-sm text-on-success-surface">Passed (≥ 40%)</span><p id="mk-kpi-pass" class="font-headline text-headline-md text-on-success-surface tabular-nums mt-1">0</p></div>
+            <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm"><span class="font-label text-label-sm text-on-danger-surface">Needs Improvement</span><p id="mk-kpi-fail" class="font-headline text-headline-md text-on-danger-surface tabular-nums mt-1">0</p></div>
+          </section>
+
+          <div class="bg-surface border border-border rounded-lg overflow-hidden shadow-sm">
+            <div class="px-4 py-3 border-b border-border flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-card-title text-on-surface">Student Examination Marks</h2>
+                <p id="mk-table-subtitle" class="font-body text-body-sm text-on-surface-variant">Showing Mid-Term 1 • All Years</p>
+              </div>
+              <div class="relative flex items-center w-full sm:w-64">
+                <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+                <input id="marks-search" type="search" aria-label="Search by admission number or student name" placeholder="Search admission no. or name..." class="w-full pl-9 pr-3 py-1.5 rounded border border-border bg-surface text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-surface">
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface">S.No</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface">Admission No.</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface">Student Name</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface">Year &amp; Sem</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface">Max Marks</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface">Obtained</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface">%</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface">Result Status</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface text-right">Details</th>
+                  </tr>
+                </thead>
+                <tbody id="marks-tbody" class="divide-y divide-border"><tr><td colspan="9" class="px-4 py-6 text-center text-on-surface-variant">Loading marks...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State (Shown when Semester 6 selected) -->
+        <div id="faculty-marks-empty" hidden class="bg-surface border border-border rounded-lg p-gutter-xl shadow-sm flex flex-col items-center justify-center text-center gap-gutter-sm py-16">
+          <div class="w-12 h-12 rounded-full bg-surface-subtle text-on-surface-variant flex items-center justify-center"><i data-lucide="file-spreadsheet" class="w-6 h-6" aria-hidden="true"></i></div>
+          <h2 class="font-headline text-title-md text-on-surface">No marks have been uploaded for this semester yet.</h2>
+          <p class="font-body text-body-sm text-on-surface-variant max-w-md">Upload an Excel or CSV marks sheet to publish verified student scores.</p>
+          <button type="button" onclick="document.getElementById(&#39;upload-marks-modal&#39;).classList.remove(&#39;hidden&#39;)" class="mt-2 inline-flex items-center gap-2 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover"><i data-lucide="upload-cloud" class="w-4 h-4" aria-hidden="true"></i><span>Upload Marks</span></button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Upload / Import Marks Modal -->
+  <div id="upload-marks-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="upload-marks-title">
+    <div class="bg-surface border border-border rounded-xl shadow-xl w-full max-w-4xl max-h-[921px] flex flex-col overflow-hidden">
+      <div class="px-gutter-lg py-4 border-b border-border flex items-center justify-between">
+        <div>
+          <h2 id="upload-marks-title" class="font-headline text-title-lg text-on-surface">Upload Examination Marks Sheet</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Subject-wise Excel/CSV marks template matched to the selected Academic Year &amp; Semester</p>
+        </div>
+        <button type="button" id="close-upload-marks" aria-label="Close upload modal" class="p-1.5 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Academic Year &amp; Sem</span>
+            <select id="mk-up-acad-sem" class="px-3 py-2 rounded border border-border bg-surface text-body-sm text-on-surface">
+              <option value="Second Year|3">Second Year — Semester 3 (II-I)</option>
+              <option value="Second Year|4">Second Year — Semester 4 (II-II)</option>
+              <option value="Third Year|5">Third Year — Semester 5 (III-I)</option>
+              <option value="Third Year|6">Third Year — Semester 6 (III-II)</option>
+              <option value="Final Year|7">Final Year — Semester 7 (IV-I)</option>
+              <option value="Final Year|8">Final Year — Semester 8 (IV-II)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Examination Type</span>
+            <select id="mk-up-exam" class="px-3 py-2 rounded border border-border bg-surface text-body-sm text-on-surface">
+              <option value="MID1" selected>Mid-Term 1 (Max 30)</option>
+              <option value="MID2">Mid-Term 2 (Max 30)</option>
+              <option value="EXTERNAL">Semester External (Max 100)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-variant">Max Marks / Subject</span>
+            <input id="mk-up-max" type="number" min="1" max="100" value="30" class="px-3 py-2 rounded border border-border bg-surface text-body-sm text-on-surface tabular-nums">
+          </label>
+        </div>
+
+        <label id="mk-up-drop-zone" class="border-2 border-dashed border-border-strong rounded-lg p-5 bg-surface-subtle flex flex-col items-center justify-center gap-2 cursor-pointer hover:border-primary">
+          <i data-lucide="file-spreadsheet" class="w-8 h-8 text-primary" aria-hidden="true"></i>
+          <span id="mk-up-file-label" class="font-label text-label-md text-on-surface">Drop or click to choose an <strong class="text-primary">.xlsx / .xls / .csv</strong> marks file</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Columns auto-match the semester subjects shown below</span>
+          <input id="mk-up-file-input" type="file" accept=".xlsx,.xls,.csv" class="sr-only">
+        </label>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <p class="font-label text-label-md text-on-surface">Template Columns (<span id="mk-up-tpl-label">Loading subjects…</span>)</p>
+            <button type="button" id="mk-up-dl-tpl" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border bg-surface text-primary font-label text-label-sm hover:bg-surface-subtle">
+              <i data-lucide="download" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              <span>Download Template</span>
+            </button>
+          </div>
+          <div class="overflow-x-auto border border-border rounded-lg">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead id="mk-up-tpl-head" class="bg-surface-subtle border-b border-border"></thead>
+              <tbody id="mk-up-tpl-body" class="divide-y divide-border tabular-nums"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="px-gutter-lg py-4 border-t border-border flex items-center justify-end gap-gutter-sm">
+        <button type="button" id="cancel-upload-marks" class="px-4 py-2 rounded border border-border bg-surface text-on-surface font-label text-label-md hover:bg-surface-subtle">Cancel</button>
+        <button type="button" id="confirm-upload-marks" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">Confirm &amp; Import Marks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Single Student Marks Breakdown Modal -->
+  <div id="student-marks-modal" class="hidden fixed inset-0 z-50 bg-sidebar/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="sm-modal-title">
+    <div class="bg-surface border border-border rounded-xl shadow-xl w-full max-w-2xl max-h-[921px] flex flex-col overflow-hidden">
+      <div class="px-gutter-lg py-4 border-b border-border flex items-center justify-between">
+        <div>
+          <span id="sm-meta" class="font-label text-label-sm text-on-teal-surface bg-teal-surface px-2.5 py-0.5 rounded-full">23HR1A3201 • B.Tech II Year I Sem</span>
+          <h2 id="sm-modal-title" class="font-headline text-title-lg text-on-surface mt-1.5">A R Chandana</h2>
+        </div>
+        <button type="button" id="close-sm-modal" aria-label="Close student marks details" class="p-1.5 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="p-gutter-lg overflow-y-auto flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="p-3 rounded bg-surface-subtle"><span class="font-label text-label-sm text-on-surface">Maximum Marks</span><p id="sm-max" class="font-headline text-title-lg text-on-surface tabular-nums">300</p></div>
+          <div class="p-3 rounded bg-surface-subtle"><span class="font-label text-label-sm text-on-surface">Total Obtained</span><p id="sm-obtained" class="font-headline text-title-lg text-on-surface tabular-nums">238</p></div>
+          <div class="p-3 rounded bg-surface-subtle"><span class="font-label text-label-sm text-on-surface">Overall %</span><p id="sm-pct" class="font-headline text-title-lg text-on-success-surface tabular-nums">79.3%</p></div>
+        </div>
+        <div class="overflow-x-auto border border-border rounded-lg">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-border">
+              <tr>
+                <th class="px-3 py-2.5 font-label text-label-sm text-on-surface">S.No</th>
+                <th class="px-3 py-2.5 font-label text-label-sm text-on-surface">Subject</th>
+                <th class="px-3 py-2.5 font-label text-label-sm text-on-surface">Max Marks</th>
+                <th class="px-3 py-2.5 font-label text-label-sm text-on-surface">Obtained</th>
+                <th class="px-3 py-2.5 font-label text-label-sm text-on-surface">%</th>
+              </tr>
+            </thead>
+            <tbody id="sm-tbody" class="divide-y divide-border tabular-nums text-body-sm"></tbody>
+            <tfoot id="sm-tfoot" class="bg-surface-subtle border-t border-border font-label text-label-md tabular-nums"></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>document.addEventListener("DOMContentLoaded", () => lucide.createIcons());</script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>

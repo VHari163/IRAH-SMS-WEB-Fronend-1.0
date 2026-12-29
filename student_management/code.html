@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management — MTIET Student Management System</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/icons.js"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex">
+    <!-- Fixed Left Sidebar (Identical Shell) -->
+    <aside id="faculty-sidebar" class="w-64 min-h-[1024px] bg-sidebar text-on-sidebar flex flex-col justify-between shrink-0 sticky top-0 self-start">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md flex items-center justify-between border-b border-sidebar-hover">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="images/image_1.png" alt="IRAH SMS Portal logo" class="w-8 h-8 rounded-full object-cover shrink-0">
+            <div class="min-w-0">
+              <p class="font-title text-title-sm text-on-sidebar">IRAH SMS Portal</p>
+              <p class="font-label text-label-sm text-sidebar-muted">CSE – Data Science</p>
+            </div>
+          </div>
+          </div>
+
+        <nav aria-label="Faculty navigation" class="p-3 flex flex-col gap-1">
+          <p class="px-3 pt-1 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">OVERVIEW</p>
+          <a href="../faculty-dashboard/FacultyDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">MANAGEMENT</p>
+          <a href="../student-management/StudentManagement.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-sidebar-active text-on-sidebar">
+            <i data-lucide="users" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Students</span>
+          </a>
+          <a href="../academic-years-subjects/AcademicYearsSubjects.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Subjects</span>
+          </a>
+          <a href="../attendance-management/AttendanceManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="calendar-check" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Attendance</span>
+          </a>
+          <a href="../marks-management/MarksManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="award" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Marks</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Reports</span>
+          </a>
+          <a href="../academic-years-subjects/AcademicYearsSubjects.html#progression" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="arrow-up-circle" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Academic Progression</span>
+          </a>
+          <p class="px-3 pt-3 pb-1 font-label text-label-sm uppercase tracking-wider text-sidebar-muted">SYSTEM</p>
+          <a href="../faculty-settings/FacultySettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-muted hover:text-on-sidebar hover:bg-sidebar-hover transition-colors">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-sidebar-hover">
+        <div class="px-3 py-2 rounded bg-sidebar-hover">
+          <p class="font-label text-label-sm text-sidebar-muted">Attendance Threshold</p>
+          <p class="font-title text-title-sm text-on-sidebar tabular-nums">75% Fixed Minimum</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Fixed Top Header (Identical Shell) -->
+      <header class="sticky top-0 z-30 h-16 bg-surface border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <span class="font-title text-card-title text-on-surface">Student Management System</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-surface text-on-primary-surface font-label text-label-sm">Faculty Panel</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="hidden md:inline font-body text-body-sm text-on-surface-variant tabular-nums">December 24, 2026</span>
+          <button type="button" aria-label="Notifications (3 unread)" class="relative p-2 rounded hover:bg-surface-subtle text-on-surface-variant hover:text-on-surface">
+            <i data-lucide="bell" class="w-5 h-5" aria-hidden="true"></i>
+            <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-danger-surface text-on-danger-surface font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-border">
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">AD</div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Admin</span>
+              <span class="font-label text-label-sm text-on-surface-variant">cseds@gmail.com</span>
+            </div>
+            <button type="button" aria-label="Profile menu" class="p-1 rounded text-on-surface-variant hover:text-on-surface">
+              <i data-lucide="chevron-down" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button type="button" aria-label="Logout" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-border text-on-surface hover:bg-surface-subtle">
+            <i data-lucide="log-out" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+            <span class="font-label text-label-md">Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Page Title & Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <h1 class="font-headline text-headline-lg text-on-surface">Student Management</h1>
+            <span id="stu-total-badge" class="px-2.5 py-1 rounded-full bg-primary-surface text-on-primary-surface font-label text-label-sm tabular-nums">0 Students</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-success" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Export Excel</span>
+            </button>
+            <a href="../bulk-student-upload/BulkStudentUpload.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle">
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Bulk Upload</span>
+            </a>
+            <button id="open-add-student" type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover">
+              <i data-lucide="user-plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span class="font-label text-label-lg">Add Student</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="bg-surface border border-border rounded-lg p-gutter-md shadow-sm flex flex-wrap items-center gap-3">
+          <div class="flex-1 relative flex items-center" style="min-width:220px">
+            <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="student-search" type="search" aria-label="Search by roll number or student name" placeholder="Search by roll number or student name..." class="w-full pl-9 pr-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-surface">
+          </div>
+          <div class="w-44">
+            <select id="filter-year" aria-label="Filter by academic year" class="w-full px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>All Academic Years</option>
+              <option value="2">Second Year</option>
+              <option value="3">Third Year</option>
+              <option value="4">Final Year</option>
+            </select>
+          </div>
+          <div class="w-40">
+            <select id="filter-semester" aria-label="Filter by semester" class="w-full px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value>All Semesters</option>
+              <option value="3" data-year="2">Semester 3</option>
+              <option value="4" data-year="2">Semester 4</option>
+              <option value="5" data-year="3">Semester 5</option>
+              <option value="6" data-year="3">Semester 6</option>
+              <option value="7" data-year="4">Semester 7</option>
+              <option value="8" data-year="4">Semester 8</option>
+            </select>
+          </div>
+          <div class="w-36">
+            <select id="filter-quota" aria-label="Filter by admission quota" class="w-full px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="">All Quota</option>
+              <option value="Convener">Convener</option>
+              <option value="Management">Management</option>
+            </select>
+          </div>
+          <div class="w-40">
+            <select id="filter-residence" aria-label="Filter by residence" class="w-full px-3 py-2 rounded border border-border bg-surface text-body-md text-on-surface focus:outline-none focus:border-primary focus-visible:ring-2 focus-visible:ring-primary">
+              <option value="">All Residence</option>
+              <option value="Hosteller">Hosteller</option>
+              <option value="Day Scholar">Day Scholar</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 9-Column Student Table -->
+        <div class="bg-surface border border-border rounded-lg overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="px-4 py-3"><span class="font-label text-label-md text-on-surface">S.No</span></th>
+                  <th scope="col" class="px-4 py-3"><span class="font-label text-label-md text-on-surface">Roll Number</span></th>
+                  <th scope="col" class="px-4 py-3"><span class="font-label text-label-md text-on-surface">Student Name</span></th>
+                  <th scope="col" class="px-4 py-3"><span class="font-label text-label-md text-on-surface">Email</span></th>
+                  <th scope="col" class="px-4 py-3"><span class="font-label text-label-md text-on-surface">Mobile Number</span></th>
+                  <th scope="col" class="px-4 py-3">
+                    <button type="button" id="sort-year-sem" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                      <span>Academic Year</span>
+                      <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-on-surface-variant" aria-hidden="true"></i>
+                    </button>
+                  </th>
+                  <th scope="col" class="px-4 py-3"><span class="font-label text-label-md text-on-surface">Semester</span></th>
+                  <th scope="col" class="px-4 py-3"><span class="font-label text-label-md text-on-surface">Password Status</span></th>
+                  <th scope="col" class="px-4 py-3 text-right"><span class="font-label text-label-md text-on-surface">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="student-table-body" class="divide-y divide-border"><tr><td colspan="9" class="px-4 py-6 text-center text-on-surface-variant">Loading students...</td></tr></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div class="px-gutter-md py-3 border-t border-border flex items-center justify-between">
+            <span id="student-count-label" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–5 of 192 students</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="px-3 py-1.5 rounded border border-border text-label-md text-on-surface hover:bg-surface-subtle">Previous</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary text-label-md tabular-nums">1</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-border text-label-md text-on-surface hover:bg-surface-subtle tabular-nums">2</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-border text-label-md text-on-surface hover:bg-surface-subtle tabular-nums">3</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-border text-label-md text-on-surface hover:bg-surface-subtle">Next</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Student Modal (Hidden by default) -->
+  <div id="add-student-modal" hidden role="dialog" aria-modal="true" aria-labelledby="add-student-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-sidebar/50">
+    <div class="bg-surface border border-border rounded-xl max-w-xl w-full p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between pb-gutter-sm border-b border-border">
+        <h2 id="add-student-title" class="font-headline text-title-md text-on-surface">Add New Student</h2>
+        <button type="button" onclick="document.getElementById(&#39;add-student-modal&#39;).hidden=true" aria-label="Close modal" class="p-1 rounded text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </header>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;add-student-modal&#39;).hidden=true;" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Roll Number</span>
+          <input type="text" required placeholder="e.g. 24MT1A3220" class="px-3 py-2 rounded border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Student Name</span>
+          <input type="text" required placeholder="Full name" class="px-3 py-2 rounded border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Email</span>
+          <input type="email" required placeholder="student@mtiet.org" class="px-3 py-2 rounded border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Mobile Number</span>
+          <input type="tel" required placeholder="10-digit mobile" class="px-3 py-2 rounded border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Father Mobile (Optional)</span>
+          <input type="tel" placeholder="Optional" class="px-3 py-2 rounded border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Mother Mobile (Optional)</span>
+          <input type="tel" placeholder="Optional" class="px-3 py-2 rounded border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Academic Year</span>
+          <select class="px-3 py-2 rounded border border-border text-body-md">
+            <option>Second Year</option>
+            <option>Third Year</option>
+            <option>Final Year</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Current Semester</span>
+          <select class="px-3 py-2 rounded border border-border text-body-md">
+            <option>Semester 3</option>
+            <option>Semester 4</option>
+            <option>Semester 5</option>
+            <option>Semester 6</option>
+            <option>Semester 7</option>
+            <option>Semester 8</option>
+          </select>
+        </label>
+        <div class="sm:col-span-2 flex justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+          <button type="button" onclick="document.getElementById(&#39;add-student-modal&#39;).hidden=true" class="px-gutter-md py-2 rounded border border-border text-label-lg text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary text-label-lg hover:bg-primary-hover">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Password Modal (Hidden by default) -->
+  <div id="reset-password-modal" hidden role="dialog" aria-modal="true" aria-labelledby="reset-pwd-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-sidebar/50">
+    <div class="bg-surface border border-border rounded-xl max-w-md w-full p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between pb-gutter-sm border-b border-border">
+        <div>
+          <h2 id="reset-pwd-title" class="font-headline text-title-md text-on-surface">Reset Student Password</h2>
+          <p id="reset-student-label" class="font-body text-body-sm text-on-surface-variant"></p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;reset-password-modal&#39;).hidden=true" aria-label="Close modal" class="p-1 rounded text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+        </button>
+      </header>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;reset-password-modal&#39;).hidden=true;" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">New Password</span>
+          <input type="password" required placeholder="Enter new password" class="px-3 py-2 rounded border border-border text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Confirm New Password</span>
+          <input type="password" required placeholder="Confirm new password" class="px-3 py-2 rounded border border-border text-body-md">
+        </label>
+        <div class="flex justify-end gap-gutter-sm pt-gutter-sm border-t border-border">
+          <button type="button" onclick="document.getElementById(&#39;reset-password-modal&#39;).hidden=true" class="px-gutter-md py-2 rounded border border-border text-label-lg text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary text-label-lg hover:bg-primary-hover">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      document.getElementById('open-add-student').addEventListener('click', () => {
+        document.getElementById('add-student-modal').hidden = false;
+      });
+
+      const searchInput = document.getElementById('student-search');
+      const yearSelect = document.getElementById('filter-year');
+      const semSelect = document.getElementById('filter-semester');
+      const sortBtn = document.getElementById('sort-year-sem');
+      const tbody = document.getElementById('student-table-body');
+      const countLabel = document.getElementById('student-count-label');
+      let sortAsc = true;
+
+      function syncSemesterOptions() {
+        const selectedYear = yearSelect.value;
+        Array.from(semSelect.options).forEach(opt => {
+          if (!opt.value) return;
+          const matches = !selectedYear || opt.dataset.year === selectedYear;
+          opt.hidden = !matches;
+          opt.disabled = !matches;
+        });
+        const currentOpt = semSelect.options[semSelect.selectedIndex];
+        if (currentOpt && currentOpt.disabled) {
+          semSelect.value = '';
+        }
+      }
+
+      function applyFilterAndSort() {
+        const query = searchInput.value.trim().toLowerCase();
+        const yearVal = yearSelect.value;
+        const semVal = semSelect.value;
+        const rows = Array.from(tbody.querySelectorAll('.student-row'));
+
+        rows.sort((a, b) => {
+          const yDiff = Number(a.dataset.year) - Number(b.dataset.year);
+          if (yDiff !== 0) return sortAsc ? yDiff : -yDiff;
+          const sDiff = Number(a.dataset.sem) - Number(b.dataset.sem);
+          return sortAsc ? sDiff : -sDiff;
+        });
+
+        let visibleCount = 0;
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          const matchSearch = !query || text.includes(query);
+          const matchYear = !yearVal || row.dataset.year === yearVal;
+          const matchSem = !semVal || row.dataset.sem === semVal;
+          const visible = matchSearch && matchYear && matchSem;
+          row.hidden = !visible;
+          tbody.appendChild(row);
+          if (visible) {
+            visibleCount++;
+            const sno = row.querySelector('.row-sno span');
+            if (sno) sno.textContent = String(visibleCount);
+          }
+        });
+
+        countLabel.textContent = visibleCount === 0
+          ? 'No matching students'
+          : `Showing 1–${visibleCount} of ${visibleCount === 5 && !query && !yearVal && !semVal ? 192 : visibleCount} students`;
+      }
+
+      yearSelect.addEventListener('change', () => {
+        syncSemesterOptions();
+        applyFilterAndSort();
+      });
+      semSelect.addEventListener('change', applyFilterAndSort);
+      searchInput.addEventListener('input', applyFilterAndSort);
+      sortBtn.addEventListener('click', () => {
+        sortAsc = !sortAsc;
+        applyFilterAndSort();
+      });
+    });
+    function openResetModal(label) {
+      document.getElementById('reset-student-label').textContent = label;
+      document.getElementById('reset-password-modal').hidden = false;
+    }
+  </script>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/wire.js"></script>
+</body></html>
