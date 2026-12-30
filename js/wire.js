@@ -12,36 +12,36 @@
   }
 
   const ROUTE_MAP = {
-    'faculty-dashboard/FacultyDashboard.html': 'faculty_dashboard/code.html',
-    'student-management/StudentManagement.html': 'student_management/code.html',
-    'bulk-student-upload/BulkStudentUpload.html': 'bulk_student_upload/code.html',
-    'attendance-management/AttendanceManagement.html': 'attendance_management/code.html',
-    'marks-management/MarksManagement.html': 'marks_management/code.html',
-    'academic-years-subjects/AcademicYearsSubjects.html': 'academic_years_subjects/code.html',
-    'reports-analytics/ReportsAnalytics.html': 'reports_analytics/code.html',
-    'faculty-settings/FacultySettings.html': 'faculty_settings/code.html',
-    'student-dashboard/StudentDashboard.html': 'student_dashboard/code.html',
-    'student-attendance/MyAttendance.html': 'my_attendance/code.html',
-    'student-marks/MyMarks.html': 'my_marks/code.html',
-    'student-profile/MyProfile.html': 'my_profile/code.html',
-    'student-notifications/StudentNotifications.html': 'notifications/code.html',
-    'unified-web-login/UnifiedWebLogin.html': 'unified_web_login/code.html',
-    'faculty-mobile-dashboard/FacultyMobileDashboard.html': 'faculty_mobile_dashboard/code.html',
-    'faculty-mobile-students/FacultyMobileStudents.html': 'faculty_mobile_students/code.html',
-    'faculty-mobile-attendance/FacultyMobileAttendance.html': 'faculty_mobile_attendance/code.html',
-    'faculty-mobile-marks/FacultyMobileMarks.html': 'faculty_mobile_marks/code.html',
-    'faculty-mobile-settings/FacultyMobileSettings.html': 'faculty_mobile_settings/code.html',
-    'student-mobile-dashboard/StudentMobileDashboard.html': 'student_mobile_dashboard/code.html',
-    'student-mobile-attendance/StudentMobileAttendance.html': 'student_mobile_attendance/code.html',
-    'student-mobile-marks/StudentMobileMarks.html': 'student_mobile_marks/code.html',
-    'student-mobile-notifications/StudentMobileNotifications.html': 'student_mobile_notifications/code.html',
-    'student-mobile-profile/StudentMobileProfile.html': 'student_mobile_profile/code.html',
-    'unified-mobile-login/UnifiedMobileLogin.html': 'unified_mobile_login/code.html'
+    'faculty-dashboard/FacultyDashboard.html': 'faculty_dashboard/code',
+    'student-management/StudentManagement.html': 'student_management/code',
+    'bulk-student-upload/BulkStudentUpload.html': 'bulk_student_upload/code',
+    'attendance-management/AttendanceManagement.html': 'attendance_management/code',
+    'marks-management/MarksManagement.html': 'marks_management/code',
+    'academic-years-subjects/AcademicYearsSubjects.html': 'academic_years_subjects/code',
+    'reports-analytics/ReportsAnalytics.html': 'reports_analytics/code',
+    'faculty-settings/FacultySettings.html': 'faculty_settings/code',
+    'student-dashboard/StudentDashboard.html': 'student_dashboard/code',
+    'student-attendance/MyAttendance.html': 'my_attendance/code',
+    'student-marks/MyMarks.html': 'my_marks/code',
+    'student-profile/MyProfile.html': 'my_profile/code',
+    'student-notifications/StudentNotifications.html': 'notifications/code',
+    'unified-web-login/UnifiedWebLogin.html': 'unified_web_login/code',
+    'faculty-mobile-dashboard/FacultyMobileDashboard.html': 'faculty_mobile_dashboard/code',
+    'faculty-mobile-students/FacultyMobileStudents.html': 'faculty_mobile_students/code',
+    'faculty-mobile-attendance/FacultyMobileAttendance.html': 'faculty_mobile_attendance/code',
+    'faculty-mobile-marks/FacultyMobileMarks.html': 'faculty_mobile_marks/code',
+    'faculty-mobile-settings/FacultyMobileSettings.html': 'faculty_mobile_settings/code',
+    'student-mobile-dashboard/StudentMobileDashboard.html': 'student_mobile_dashboard/code',
+    'student-mobile-attendance/StudentMobileAttendance.html': 'student_mobile_attendance/code',
+    'student-mobile-marks/StudentMobileMarks.html': 'student_mobile_marks/code',
+    'student-mobile-notifications/StudentMobileNotifications.html': 'student_mobile_notifications/code',
+    'student-mobile-profile/StudentMobileProfile.html': 'student_mobile_profile/code',
+    'unified-mobile-login/UnifiedMobileLogin.html': 'unified_mobile_login/code'
   };
 
-  const loginUrl = isMobile ? '../unified_mobile_login/code.html' : '../unified_web_login/code.html';
-  const facDashUrl = isMobile ? '../faculty_mobile_dashboard/code.html' : '../faculty_dashboard/code.html';
-  const stuDashUrl = isMobile ? '../student_mobile_dashboard/code.html' : '../student_dashboard/code.html';
+  const loginUrl = isMobile ? '../unified_mobile_login/code' : '../unified_web_login/code';
+  const facDashUrl = isMobile ? '../faculty_mobile_dashboard/code' : '../faculty_dashboard/code';
+  const stuDashUrl = isMobile ? '../student_mobile_dashboard/code' : '../student_dashboard/code';
 
   if (window.SM) window.SM.logout = () => { window.SM.clearSession(); location.href = loginUrl; };
 
@@ -71,7 +71,7 @@
   document.querySelectorAll('a[href]').forEach((a) => {
     const raw = a.getAttribute('href') || '';
     if (raw.includes('#progression')) {
-      a.setAttribute('href', '../academic_progression/code.html');
+      a.setAttribute('href', '../academic_progression/code');
       return;
     }
     const clean = raw.replace(/^\.\.\//, '').split('#')[0];
