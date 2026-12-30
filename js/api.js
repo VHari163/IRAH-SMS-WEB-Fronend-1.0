@@ -1,6 +1,6 @@
 // Shared API client & UI helpers for Web & Mobile (Capacitor APK)
 (() => {
-  const DEFAULT_BASE = 'http://localhost:8080';
+  const DEFAULT_BASE = 'https://irah-sms-backend-10-production.up.railway.app';
   const getBase = () => {
     const saved = localStorage.getItem('sm_api_base');
     if (saved && /^https?:\/\//i.test(saved)) return saved.replace(/\/+$/, '');
