@@ -46,9 +46,11 @@
     localStorage.removeItem('sm_user');
   };
 
+  const loginPage = () => (location.pathname.includes('_mobile_') || location.pathname.includes('students-management_Mobile') ? '../unified_mobile_login/code' : '../unified_web_login/code');
+
   const logout = () => {
     clearSession();
-    location.href = 'login.html';
+    location.href = loginPage();
   };
 
   const request = async (path, options = {}) => {
@@ -115,7 +117,7 @@
     const token = getToken();
     const user = getUser();
     if (!token || !user) {
-      location.href = 'login.html';
+      location.href = loginPage();
       return null;
     }
     if (allowedRoles.length && !allowedRoles.includes(user.role)) {

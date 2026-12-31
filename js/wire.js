@@ -447,12 +447,12 @@
           });
 
           const qaMap = {
-            '#add-student': '../student_management/code.html?action=add',
-            '#bulk-upload': '../bulk_student_upload/code.html',
-            '#upload-attendance': '../attendance_management/code.html?action=upload',
-            '#upload-marks': '../marks_management/code.html?action=upload',
-            '#manage-subjects': '../academic_years_subjects/code.html',
-            '#generate-reports': '../reports_analytics/code.html'
+            '#add-student': '../student_management/code?action=add',
+            '#bulk-upload': '../bulk_student_upload/code',
+            '#upload-attendance': '../attendance_management/code?action=upload',
+            '#upload-marks': '../marks_management/code?action=upload',
+            '#manage-subjects': '../academic_years_subjects/code',
+            '#generate-reports': '../reports_analytics/code'
           };
           document.querySelectorAll('a[href^="#"]').forEach((a) => { if (qaMap[a.getAttribute('href')]) a.setAttribute('href', qaMap[a.getAttribute('href')]); });
         } catch (err) { toast(err.message || 'Dashboard load failed', true); }
@@ -715,7 +715,7 @@
               setR('bulk-res-skipped', res.skipped);
               if (fMetaEl) fMetaEl.textContent = `Uploaded • ${res.added} added, ${res.updated} updated`;
               toast(`Uploaded: ${res.added} added, ${res.updated} updated.`);
-              setTimeout(() => { location.href = '../student_management/code.html'; }, 800);
+              setTimeout(() => { location.href = '../student_management/code'; }, 800);
             } catch (err) { toast(err.message, true); }
           }, 'Uploading...');
         };
@@ -1330,7 +1330,7 @@
                 if (monthSel) monthSel.value = String(curMonth);
                 if (calYrSel) calYrSel.value = String(curYear);
                 toast(`Imported ${res.updated} records (${res.unmatched} unmatched).`, res.updated === 0 && res.unmatched > 0);
-                if (location.search.includes('action=upload')) history.replaceState(null, '', 'code.html');
+                if (location.search.includes('action=upload')) history.replaceState(null, '', 'code');
                 await loadAtt();
               } catch (err) { toast(err.message, true); }
             }, 'Importing...');
@@ -1518,7 +1518,7 @@
               try {
                 const res = await request('/api/faculty/marks/batch', { method: 'POST', body: JSON.stringify(batch) });
                 m.innerHTML = '';
-                if (location.search.includes('action=upload')) history.replaceState(null, '', 'code.html');
+                if (location.search.includes('action=upload')) history.replaceState(null, '', 'code');
                 await loadMarks();
                 const im = openModal('Marks Added Successfully', `
                   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;">
@@ -1627,7 +1627,7 @@
                 mSem = Number(sNum || mSem);
                 if (yrSel) yrSel.value = mYear;
                 if (semSel) { syncSemSelect(mYear, semSel, false); semSel.value = String(mSem); }
-                if (location.search.includes('action=upload')) history.replaceState(null, '', 'code.html');
+                if (location.search.includes('action=upload')) history.replaceState(null, '', 'code');
                 await loadMarks();
                 const um = openModal('Marks Upload Summary', `
                   <div style="padding:10px 12px;border-radius:8px;background:#F1F5F9;font-size:13px;">

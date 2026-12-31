@@ -195,7 +195,7 @@
 
           <!-- Pagination Footer -->
           <div class="px-gutter-md py-3 border-t border-border flex items-center justify-between">
-            <span id="student-count-label" class="font-body text-body-sm text-on-surface-variant tabular-nums">Showing 1–5 of 192 students</span>
+            <span id="student-count-label" class="font-body text-body-sm text-on-surface-variant tabular-nums">Loading students...</span>
             <div class="flex items-center gap-gutter-xs">
               <button type="button" class="px-3 py-1.5 rounded border border-border text-label-md text-on-surface hover:bg-surface-subtle">Previous</button>
               <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary text-label-md tabular-nums">1</button>
@@ -300,83 +300,7 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-      document.getElementById('open-add-student').addEventListener('click', () => {
-        document.getElementById('add-student-modal').hidden = false;
-      });
-
-      const searchInput = document.getElementById('student-search');
-      const yearSelect = document.getElementById('filter-year');
-      const semSelect = document.getElementById('filter-semester');
-      const sortBtn = document.getElementById('sort-year-sem');
-      const tbody = document.getElementById('student-table-body');
-      const countLabel = document.getElementById('student-count-label');
-      let sortAsc = true;
-
-      function syncSemesterOptions() {
-        const selectedYear = yearSelect.value;
-        Array.from(semSelect.options).forEach(opt => {
-          if (!opt.value) return;
-          const matches = !selectedYear || opt.dataset.year === selectedYear;
-          opt.hidden = !matches;
-          opt.disabled = !matches;
-        });
-        const currentOpt = semSelect.options[semSelect.selectedIndex];
-        if (currentOpt && currentOpt.disabled) {
-          semSelect.value = '';
-        }
-      }
-
-      function applyFilterAndSort() {
-        const query = searchInput.value.trim().toLowerCase();
-        const yearVal = yearSelect.value;
-        const semVal = semSelect.value;
-        const rows = Array.from(tbody.querySelectorAll('.student-row'));
-
-        rows.sort((a, b) => {
-          const yDiff = Number(a.dataset.year) - Number(b.dataset.year);
-          if (yDiff !== 0) return sortAsc ? yDiff : -yDiff;
-          const sDiff = Number(a.dataset.sem) - Number(b.dataset.sem);
-          return sortAsc ? sDiff : -sDiff;
-        });
-
-        let visibleCount = 0;
-        rows.forEach(row => {
-          const text = row.textContent.toLowerCase();
-          const matchSearch = !query || text.includes(query);
-          const matchYear = !yearVal || row.dataset.year === yearVal;
-          const matchSem = !semVal || row.dataset.sem === semVal;
-          const visible = matchSearch && matchYear && matchSem;
-          row.hidden = !visible;
-          tbody.appendChild(row);
-          if (visible) {
-            visibleCount++;
-            const sno = row.querySelector('.row-sno span');
-            if (sno) sno.textContent = String(visibleCount);
-          }
-        });
-
-        countLabel.textContent = visibleCount === 0
-          ? 'No matching students'
-          : `Showing 1–${visibleCount} of ${visibleCount === 5 && !query && !yearVal && !semVal ? 192 : visibleCount} students`;
-      }
-
-      yearSelect.addEventListener('change', () => {
-        syncSemesterOptions();
-        applyFilterAndSort();
-      });
-      semSelect.addEventListener('change', applyFilterAndSort);
-      searchInput.addEventListener('input', applyFilterAndSort);
-      sortBtn.addEventListener('click', () => {
-        sortAsc = !sortAsc;
-        applyFilterAndSort();
-      });
-    });
-    function openResetModal(label) {
-      document.getElementById('reset-student-label').textContent = label;
-      document.getElementById('reset-password-modal').hidden = false;
-    }
+    document.addEventListener('DOMContentLoaded', () => { if (window.lucide) lucide.createIcons(); });
   </script>
 
 
